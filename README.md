@@ -1,4 +1,4 @@
-# EduTrack API (NestJS + Prisma + MySQL)
+# faunaqroo API (NestJS + Prisma + MySQL)
 
 API para gestionar usuarios, catálogo de especies y avistamientos de fauna.
 
