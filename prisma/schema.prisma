@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+ provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// TABLA PARA LOS USUARIOS
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+}
+
+// TABLA PARA EL REGISTRO DE AVISTAMIENTOS DE FAUNA
+model Sighting {
+  id         Int      @id @default(autoincrement())
+  quantity   Int      @default(1)
+  latitude   Float
+  longitude  Float
+  observedAt DateTime @default(now()) @map("observed_at")
+  status     String   @default("vivo")
+  notes      String?  @db.Text
+  photoPath  String?  @map("photo_path")
+
+  // RELACIÓN CON ESPECIES
+  species   Species @relation(fields: [speciesId], references: [id])
+  speciesId Int     @map("species_id")
+
+  @@map("sightings")
+}
+
+// TABLA PARA EL CATÁLOGO DE ESPECIES
+model Species {
+  id             Int       @id @default(autoincrement())
+  commonName     String    @map("common_name")
+  scientificName String?   @map("scientific_name")
+  group          String
+  imageUrl       String?   @map("image_url")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  // RELACIÓN 1:N (una especie → muchos avistamientos)
+  sightings Sighting[]
+
+  @@map("species")
+}
